@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mourad Tiferras — Computer Science Student (Future Software Engineer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04050a;
+      --surface: rgba(11, 14, 24, 0.84);
+      --surface-hover: rgba(18, 23, 39, 0.94);
+      --border: rgba(0, 243, 255, 0.16);
+      --border-hover: rgba(0, 243, 255, 0.48);
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #00f3ff;
+      --magenta: #ff0055;
+      --purple: #9d4edd;
+      --emerald: #00ff88;
+      --whatsapp: #25D366;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 5rem;
+    }
+
+    /* Cyberpunk Neon Grid + Horizon Glow Background */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 243, 255, 0.18), transparent 70%),
+        radial-gradient(circle at 88% 28%, rgba(255, 0, 85, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 78%, rgba(157, 78, 221, 0.14), transparent 50%),
+        linear-gradient(rgba(0, 243, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-position: center top, center, center, center top, center top;
+    }
+
+    /* Subtle Cyberpunk Scanlines */
+    .cyber-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    .animate-in {
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .d-1 { animation-delay: 0.08s; }
+    .d-2 { animation-delay: 0.16s; }
+    .d-3 { animation-delay: 0.24s; }
+
+    /* Floating Glass Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.85rem 1.25rem;
+    }
+
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: rgba(9, 12, 22, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.72rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 243, 255, 0.06);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand span.accent {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    }
+
+    /* Neon Glowing Top Action Pills */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .pill-btn {
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      min-height: 37px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .pill-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Electric Cyan Email Button */
+    .pill-email {
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.18), rgba(0, 140, 255, 0.22));
+      border: 1px solid rgba(0, 243, 255, 0.55);
+      color: #aafaff;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.25), inset 0 0 10px rgba(0, 243, 255, 0.12);
+    }
+
+    .pill-email:hover {
+      background: linear-gradient(135deg, #00f3ff, #0099ff);
+      border-color: #80f9ff;
+      color: #030712;
+      box-shadow: 0 0 24px rgba(0, 243, 255, 0.65), 0 4px 14px rgba(0, 243, 255, 0.4);
+    }
+
+    /* Neon Matrix Green WhatsApp Button */
+    .pill-wa {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(0, 255, 136, 0.16));
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: #7dffb3;
+      box-shadow: 0 0 14px rgba(37, 211, 102, 0.25), inset 0 0 10px rgba(37, 211, 102, 0.12);
+    }
+
+    .pill-wa:hover {
+      background: linear-gradient(135deg, #25D366, #00e676);
+      border-color: #80ffba;
+      color: #03150a;
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.65), 0 4px 14px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Cyber Magenta-Purple Download CV Button */
+    .pill-cv {
+      background: linear-gradient(135deg, #ff0055, #9d4edd);
+      border: 1px solid rgba(255, 102, 163, 0.65);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 0, 85, 0.45), 0 4px 14px rgba(157, 78, 221, 0.35);
+    }
+
+    .pill-cv:hover {
+      background: linear-gradient(135deg, #ff2a70, #b565f2);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(255, 0, 85, 0.75), 0 6px 20px rgba(157, 78, 221, 0.55);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.2rem 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+    }
+
+    /* Hero Bento Layout */
+    .hero {
+      padding: 3.2rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: linear-gradient(160deg, rgba(13, 17, 30, 0.9) 0%, rgba(9, 12, 22, 0.78) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 243, 255, 0.15);
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--emerald);
+      background: rgba(0, 255, 136, 0.08);
+      border: 1px solid rgba(0, 255, 136, 0.28);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 14px rgba(0, 255, 136, 0.12);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.8vw, 1.22rem);
+      font-weight: 600;
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.3);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .hero p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      min-height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Hero Cyber Neon Buttons */
+    .btn-cv {
+      background: linear-gradient(135deg, #ff0055, #9d4edd);
+      border: 1px solid rgba(255, 128, 179, 0.55);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(255, 0, 85, 0.42), 0 0 16px rgba(157, 78, 221, 0.35);
+    }
+
+    .btn-cv:hover {
+      background: linear-gradient(135deg, #ff246e, #b066f0);
+      border-color: #ffffff;
+      box-shadow: 0 8px 32px rgba(255, 0, 85, 0.68), 0 0 24px rgba(157, 78, 221, 0.55);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.16), rgba(0, 255, 136, 0.14));
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: #7dffb3;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.22);
+    }
+
+    .btn-wa:hover {
+      background: linear-gradient(135deg, #25D366, #00e676);
+      border-color: #9effc9;
+      color: #03150a;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.58);
+    }
+
+    .btn-email {
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.16), rgba(0, 136, 255, 0.18));
+      border: 1px solid rgba(0, 243, 255, 0.55);
+      color: #aafaff;
+      box-shadow: 0 6px 20px rgba(0, 243, 255, 0.22);
+    }
+
+    .btn-email:hover {
+      background: linear-gradient(135deg, #00f3ff, #0099ff);
+      border-color: #99faff;
+      color: #030712;
+      box-shadow: 0 8px 28px rgba(0, 243, 255, 0.58);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 243, 255, 0.1);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.22);
+    }
+
+    /* Profile Dossier Bento Card */
+    .profile-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 0, 85, 0.18);
+    }
+
+    .profile-top {
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-top span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--magenta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .profile-top h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .meta-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      color: var(--text);
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .meta-val a:hover {
+      color: var(--cyan);
+    }
+
+    .profile-footer {
+      margin-top: 1.5rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .profile-footer .btn {
+      width: 100%;
+    }
+
+    /* Bento Grid for Projects */
+    .bento-projects {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.15rem;
+    }
+
+    .proj-card {
+      grid-column: span 2;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .proj-card.featured {
+      grid-column: span 3;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 243, 255, 0.12);
+    }
+
+    .proj-cat {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .proj-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .proj-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: rgba(0, 243, 255, 0.05);
+      border: 1px solid rgba(0, 243, 255, 0.16);
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* Skills Bento */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 243, 255, 0.1);
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    /* Clean Two-Column Trajectory */
+    .trajectory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .traj-panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+    }
+
+    .traj-panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--magenta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.5rem;
+    }
+
+    .traj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .traj-item {
+      padding-left: 1.15rem;
+      border-left: 2px solid rgba(0, 243, 255, 0.22);
+      transition: border-color 0.25s ease;
+    }
+
+    .traj-item:hover {
+      border-left-color: var(--cyan);
+    }
+
+    .traj-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-bottom: 0.2rem;
+    }
+
+    .traj-role {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .traj-org {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .traj-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Credentials Row */
+    .cert-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cert-box {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cert-box strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .cert-box small {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .cert-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--emerald);
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.25);
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Mobile Bottom NFC Dock */
+    .mobile-dock {
+      display: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero,
+      .trajectory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proj-card,
+      .proj-card.featured {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap {
+        padding: 0.65rem 0.85rem;
+      }
+
+      header {
+        padding: 0.75rem;
+        border-radius: 14px;
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .top-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+      }
+
+      .pill-btn {
+        padding: 0.5rem 0.35rem;
+        font-size: 0.72rem;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+
+      .hero {
+        padding: 1.5rem 0 2.5rem;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+      }
+
+      .proj-card,
+      .proj-card.featured {
+        grid-column: span 6;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 1fr;
+        gap: 0.5rem;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1100;
+        background: rgba(8, 11, 20, 0.95);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border);
+        padding: 0.6rem 0.75rem;
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+      }
+
+      .mobile-dock a {
+        font-size: 0.76rem;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 0.65rem 0.35rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+      }
+
+      .mobile-dock svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+
+      .dock-cv {
+        background: linear-gradient(135deg, #ff0055, #9d4edd);
+        color: #ffffff !important;
+        box-shadow: 0 0 16px rgba(255, 0, 85, 0.45);
+      }
+
+      .dock-wa {
+        background: rgba(37, 211, 102, 0.16);
+        border: 1px solid rgba(37, 211, 102, 0.55);
+        color: #7dffb3 !important;
+        box-shadow: 0 0 12px rgba(37, 211, 102, 0.25);
+      }
+
+      .dock-mail {
+        background: rgba(0, 243, 255, 0.14);
+        border: 1px solid rgba(0, 243, 255, 0.55);
+        color: #aafaff !important;
+        box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cyber-bg"></div>
+  <div class="cyber-scanlines"></div>
+
+  <!-- Floating Glass Header -->
+  <div class="nav-wrap">
+    <header>
+      <div class="brand">
+        <span class="status-dot"></span>
+        Mourad <span class="accent">Tiferras</span>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#credentials">Certifications</a></li>
+        </ul>
+      </nav>
+
+      <div class="top-actions">
+        <a href="mailto:m.tiferras@gmail.com?subject=PFE%20Internship%20Opportunity" target="_blank" rel="noopener noreferrer" class="pill-btn pill-email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email Me
+        </a>
+
+        <a href="https://wa.me/212694321079?text=Hello%20Mourad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="pill-btn pill-wa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+          WhatsApp
+        </a>
+
+        <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer" class="pill-btn pill-cv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Download CV
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+
+    <!-- Bento Hero -->
+    <section class="hero" id="about">
+      <div class="hero-main animate-in">
+        <div>
+          <div class="availability">
+            <span class="status-dot"></span>
+            Available for PFE Internship
+          </div>
+          <h1>Mourad Tiferras</h1>
+          <div class="hero-subtitle">Computer Science Student (Future Software Engineer)</div>
+          <p>
+            Final-year Computer Science student in Casablanca building Unix systems utilities, automated security monitors, and full-stack web applications. Looking for a <strong>Projet de Fin d'Études (PFE)</strong> internship to contribute to production software engineering teams.
+          </p>
+        </div>
+
+        <div class="hero-cta">
+          <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-cv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+            Download CV (PDF)
+          </a>
+          <a href="https://wa.me/212694321079?text=Hello%20Mourad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            WhatsApp Me
+          </a>
+          <a href="mailto:m.tiferras@gmail.com?subject=PFE%20Internship%20Opportunity" target="_blank" rel="noopener noreferrer" class="btn btn-email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email Me
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card animate-in d-1">
+        <div>
+          <div class="profile-top">
+            <span>Profile Snapshot</span>
+            <h3>Mourad Tiferras</h3>
+          </div>
+
+          <ul class="meta-list">
+            <li>
+              <span class="meta-label">Location</span>
+              <span class="meta-val">Casablanca, Morocco</span>
+            </li>
+            <li>
+              <span class="meta-label">Education</span>
+              <span class="meta-val">Bachelor in Computer Science — UIC (2025–2027)</span>
+            </li>
+            <li>
+              <span class="meta-label">Languages</span>
+              <span class="meta-val">Arabic (Native), English, French</span>
+            </li>
+            <li>
+              <span class="meta-label">Email</span>
+              <span class="meta-val"><a href="mailto:m.tiferras@gmail.com" target="_blank" rel="noopener noreferrer">m.tiferras@gmail.com</a></span>
+            </li>
+            <li>
+              <span class="meta-label">WhatsApp / Phone</span>
+              <span class="meta-val"><a href="https://wa.me/212694321079" target="_blank" rel="noopener noreferrer">+212-694321079</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-footer">
+          <a href="./Mourad_Tiferras_fr.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Preview CV in Browser &#8599;
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured Projects Bento -->
+    <section id="projects" class="animate-in d-1">
+      <div class="sec-head">
+        <h2>Selected Projects</h2>
+        <span>01 // WORK</span>
+      </div>
+
+      <div class="bento-projects">
+        <article class="proj-card featured">
+          <div>
+            <span class="proj-cat">Security Monitoring</span>
+            <h3>LeakRadar</h3>
+            <p>
+              Background monitoring tool engineered in Python to continuously detect and flag exposed credentials and data leaks across external sources.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">OSINT</span>
+            <span class="chip">Automation</span>
+          </div>
+        </article>
+
+        <article class="proj-card featured">
+          <div>
+            <span class="proj-cat">AI Tooling</span>
+            <h3>AI Agent</h3>
+            <p>
+              Autonomous Python agent powered by the Google Gemini API for structured task execution and intelligent workflow automation.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Gemini API</span>
+            <span class="chip">LLM Agents</span>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-cat">Unix Systems</span>
+            <h3>MiniTalk</h3>
+            <p>
+              Client-server inter-process communication (IPC) system built in C using bitwise encoding and UNIX signals (SIGUSR1 / SIGUSR2).
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">C</span>
+            <span class="chip">UNIX Signals</span>
+            <span class="chip">Ring 3</span>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-cat">Linux Hardening</span>
+            <h3>Born2beroot</h3>
+            <p>
+              Hardened Debian server architecture configured with strict firewall rules, SSH security, LVM partitioning, and password policies.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Debian</span>
+            <span class="chip">UFW / SSH</span>
+            <span class="chip">SysAdmin</span>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-cat">Privacy Utility</span>
+            <h3>File Shredder</h3>
+            <p>
+              Command-line Bash utility engineered for irreversible file destruction through multi-pass binary data overwriting.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Bash</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Security</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="animate-in d-2">
+      <div class="sec-head">
+        <h2>Technical Skills</h2>
+        <span>02 // STACK</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Programming</h3>
+          <div class="chips">
+            <span class="chip">C</span>
+            <span class="chip">C++</span>
+            <span class="chip">Golang</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Java</span>
+            <span class="chip">SQL</span>
+            <span class="chip">Data Structures &amp; Algorithms</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Scripting &amp; Web</h3>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Bash</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML / CSS</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Systems &amp; DevOps</h3>
+          <div class="chips">
+            <span class="chip">System Programming (Ring 3)</span>
+            <span class="chip">Linux SysAdmin</span>
+            <span class="chip">Git</span>
+            <span class="chip">Nginx</span>
+            <span class="chip">Apache</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Security &amp; Networking</h3>
+          <div class="chips">
+            <span class="chip">Secure Coding</span>
+            <span class="chip">OSINT</span>
+            <span class="chip">Steganography</span>
+            <span class="chip">TCP/IP &amp; DNS</span>
+            <span class="chip">SSH &amp; Firewalls</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="animate-in d-2">
+      <div class="sec-head">
+        <h2>Experience &amp; Education</h2>
+        <span>03 // TRAJECTORY</span>
+      </div>
+
+      <div class="trajectory-grid">
+        <div class="traj-panel">
+          <div class="traj-panel-title">Experience &amp; Volunteering</div>
+          <div class="traj-list">
+            <div class="traj-item">
+              <div class="traj-date">07/2026 – 08/2026</div>
+              <div class="traj-role">Web Developer (Internship)</div>
+              <div class="traj-org">Ideas Creators Production</div>
+              <div class="traj-desc">
+                Built and integrated full-stack web workflows and AI-assisted email tooling in a production environment.
+              </div>
+            </div>
+
+            <div class="traj-item">
+              <div class="traj-date">2021</div>
+              <div class="traj-role">Organizing Member</div>
+              <div class="traj-org">AUI Compete Organization</div>
+              <div class="traj-desc">
+                Coordinated competitive programming contests and student logistics at Al Akhawayn University in Ifrane.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traj-panel">
+          <div class="traj-panel-title">Academic Formation</div>
+          <div class="traj-list">
+            <div class="traj-item">
+              <div class="traj-date">2025 – 2027</div>
+              <div class="traj-role">Bachelor in Computer Science</div>
+              <div class="traj-org">UIC – Université Internationale de Casablanca</div>
+            </div>
+
+            <div class="traj-item">
+              <div class="traj-date">2024 – 2025</div>
+              <div class="traj-role">Coding School</div>
+              <div class="traj-org">UM6P – 1337 School</div>
+            </div>
+
+            <div class="traj-item">
+              <div class="traj-date">2023 – 2024</div>
+              <div class="traj-role">BSc in Computer Science</div>
+              <div class="traj-org">PIIMT Rabat</div>
+            </div>
+
+            <div class="traj-item">
+              <div class="traj-date">2021 – 2023</div>
+              <div class="traj-role">BSc in Computer Science</div>
+              <div class="traj-org">AUI – Al Akhawayn University in Ifrane</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="credentials" class="animate-in d-3">
+      <div class="sec-head">
+        <h2>Certifications &amp; Soft Skills</h2>
+        <span>04 // CREDENTIALS</span>
+      </div>
+
+      <div class="cert-row">
+        <div class="cert-box">
+          <div>
+            <strong>ALX Cyber-Security</strong>
+            <small>Cybersecurity Certification</small>
+          </div>
+          <span class="cert-date">Apr 2026</span>
+        </div>
+
+        <div class="cert-box">
+          <div>
+            <strong>Deloitte Australia Cyber Job Simulation</strong>
+            <small>Security Operations Simulation</small>
+          </div>
+          <span class="cert-date">Jun 2025</span>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Self-Learning</span>
+        <span class="chip">Peer-Learning</span>
+        <span class="chip">Problem-Solving</span>
+        <span class="chip">Communication</span>
+        <span class="chip">Teamwork</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+        <a href="mailto:m.tiferras@gmail.com" target="_blank" rel="noopener noreferrer">m.tiferras@gmail.com</a>
+        <a href="https://wa.me/212694321079" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://linkedin.com/in/mourad-tiferras" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Mourad-Tiferras" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p>Mourad Tiferras © 2026</p>
+    </div>
+  </footer>
+
+  <!-- Mobile NFC Quick-Action Dock -->
+  <div class="mobile-dock">
+    <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer" class="dock-cv">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      Download CV
+    </a>
+    <a href="https://wa.me/212694321079?text=Hello%20Mourad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="dock-wa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+      WhatsApp
+    </a>
+    <a href="mailto:m.tiferras@gmail.com?subject=PFE%20Internship%20Opportunity" target="_blank" rel="noopener noreferrer" class="dock-mail">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Email
+    </a>
+  </div>
+
+</body>
+</html>
