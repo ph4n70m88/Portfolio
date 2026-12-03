@@ -22,6 +22,7 @@
       --purple: #9d4edd;
       --emerald: #00ff88;
       --whatsapp: #25D366;
+      --github-violet: #a855f7;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
@@ -124,7 +125,7 @@
     }
 
     header {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       background: rgba(9, 12, 22, 0.84);
       backdrop-filter: blur(18px);
@@ -166,8 +167,8 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 1.4rem;
-      font-size: 0.85rem;
+      gap: 1.25rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-secondary);
     }
@@ -181,19 +182,20 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.48rem 0.88rem;
       min-height: 37px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
       white-space: nowrap;
     }
 
@@ -208,6 +210,22 @@
       transform: translateY(-2px);
     }
 
+    /* Neon Ultraviolet GitHub Button */
+    .pill-gh {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      color: #e9d5ff;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.28), inset 0 0 10px rgba(168, 85, 247, 0.14);
+    }
+
+    .pill-gh:hover {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      border-color: #f3e8ff;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.7), 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+
+    /* Electric Cyan Email Button */
     .pill-email {
       background: linear-gradient(135deg, rgba(0, 243, 255, 0.18), rgba(0, 140, 255, 0.22));
       border: 1px solid rgba(0, 243, 255, 0.55);
@@ -222,6 +240,7 @@
       box-shadow: 0 0 24px rgba(0, 243, 255, 0.65), 0 4px 14px rgba(0, 243, 255, 0.4);
     }
 
+    /* Neon Matrix Green WhatsApp Button */
     .pill-wa {
       background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(0, 255, 136, 0.16));
       border: 1px solid rgba(37, 211, 102, 0.55);
@@ -236,6 +255,7 @@
       box-shadow: 0 0 24px rgba(37, 211, 102, 0.65), 0 4px 14px rgba(37, 211, 102, 0.4);
     }
 
+    /* Cyber Magenta-Purple Download CV Button */
     .pill-cv {
       background: linear-gradient(135deg, #ff0055, #9d4edd);
       border: 1px solid rgba(255, 102, 163, 0.65);
@@ -252,7 +272,7 @@
 
     /* Container */
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -360,7 +380,7 @@
     .btn {
       font-size: 0.88rem;
       font-weight: 600;
-      padding: 0.85rem 1.4rem;
+      padding: 0.85rem 1.35rem;
       min-height: 48px;
       border-radius: 12px;
       display: inline-flex;
@@ -391,6 +411,20 @@
       background: linear-gradient(135deg, #ff246e, #b066f0);
       border-color: #ffffff;
       box-shadow: 0 8px 32px rgba(255, 0, 85, 0.68), 0 0 24px rgba(157, 78, 221, 0.55);
+    }
+
+    .btn-gh {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      color: #e9d5ff;
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.26);
+    }
+
+    .btn-gh:hover {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      border-color: #f3e8ff;
+      color: #ffffff;
+      box-shadow: 0 8px 28px rgba(168, 85, 247, 0.65);
     }
 
     .btn-wa {
@@ -495,7 +529,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
+      gap: 0.9rem;
       font-size: 0.9rem;
     }
 
@@ -766,11 +800,13 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       nav ul {
         display: none;
       }
+    }
 
+    @media (max-width: 960px) {
       .hero,
       .trajectory-grid {
         grid-template-columns: 1fr;
@@ -800,13 +836,13 @@
       .top-actions {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 0.45rem;
       }
 
       .pill-btn {
-        padding: 0.5rem 0.35rem;
-        font-size: 0.72rem;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.74rem;
       }
 
       section {
@@ -837,8 +873,8 @@
 
       .mobile-dock {
         display: grid;
-        grid-template-columns: 1.15fr 1fr 1fr;
-        gap: 0.5rem;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.4rem;
         position: fixed;
         bottom: 0;
         left: 0;
@@ -848,24 +884,24 @@
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         border-top: 1px solid var(--border);
-        padding: 0.6rem 0.75rem;
+        padding: 0.55rem 0.6rem;
         box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
       }
 
       .mobile-dock a {
-        font-size: 0.76rem;
+        font-size: 0.7rem;
         font-weight: 600;
         border-radius: 10px;
-        padding: 0.65rem 0.35rem;
+        padding: 0.6rem 0.25rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.35rem;
+        gap: 0.3rem;
       }
 
       .mobile-dock svg {
-        width: 15px;
-        height: 15px;
+        width: 14px;
+        height: 14px;
         fill: currentColor;
         flex-shrink: 0;
       }
@@ -873,7 +909,14 @@
       .dock-cv {
         background: linear-gradient(135deg, #ff0055, #9d4edd);
         color: #ffffff !important;
-        box-shadow: 0 0 16px rgba(255, 0, 85, 0.45);
+        box-shadow: 0 0 14px rgba(255, 0, 85, 0.45);
+      }
+
+      .dock-gh {
+        background: rgba(168, 85, 247, 0.18);
+        border: 1px solid rgba(168, 85, 247, 0.55);
+        color: #e9d5ff !important;
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
       }
 
       .dock-wa {
@@ -922,6 +965,11 @@
       </nav>
 
       <div class="top-actions">
+        <a href="https://github.com/ph4n70m88" target="_blank" rel="noopener noreferrer" class="pill-btn pill-gh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+
         <a href="mailto:m.tiferras@gmail.com?subject=PFE%20Internship%20Opportunity" target="_blank" rel="noopener noreferrer" class="pill-btn pill-email">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
           Email Me
@@ -962,6 +1010,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
             Download CV (PDF)
           </a>
+          <a href="https://github.com/ph4n70m88" target="_blank" rel="noopener noreferrer" class="btn btn-gh">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
           <a href="https://wa.me/212694321079?text=Hello%20Mourad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
             WhatsApp Me
@@ -997,6 +1049,10 @@
             <li>
               <span class="meta-label">Languages</span>
               <span class="meta-val">Arabic (Native), English, French</span>
+            </li>
+            <li>
+              <span class="meta-label">GitHub</span>
+              <span class="meta-val"><a href="https://github.com/ph4n70m88" target="_blank" rel="noopener noreferrer">github.com/ph4n70m88</a></span>
             </li>
             <li>
               <span class="meta-label">Email</span>
@@ -1190,7 +1246,7 @@
         </div>
 
         <div class="traj-panel">
-          <div class="traj-panel-title">Academia</div>
+          <div class="traj-panel-title">Academic Formation</div>
           <div class="traj-list">
             <div class="traj-item">
               <div class="traj-date">2025 – 2027</div>
@@ -1261,10 +1317,10 @@
     <div class="container">
       <div class="footer-links">
         <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+        <a href="https://github.com/ph4n70m88" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:m.tiferras@gmail.com" target="_blank" rel="noopener noreferrer">m.tiferras@gmail.com</a>
         <a href="https://wa.me/212694321079" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="https://linkedin.com/in/mourad-tiferras" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/Mourad-Tiferras" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
       <p>Mourad Tiferras © 2026</p>
     </div>
@@ -1274,7 +1330,11 @@
   <div class="mobile-dock">
     <a href="./Mourad_Tiferras_fr.pdf" download="Mourad_Tiferras_CV.pdf" target="_blank" rel="noopener noreferrer" class="dock-cv">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-      Download CV
+      CV
+    </a>
+    <a href="https://github.com/ph4n70m88" target="_blank" rel="noopener noreferrer" class="dock-gh">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      GitHub
     </a>
     <a href="https://wa.me/212694321079?text=Hello%20Mourad%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="dock-wa">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
