@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Mourad Tiferras — Computer Science Student (Future Software Engineer)</title>
+  <title>Mourad Tiferras — Computer Science Student</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -566,7 +566,7 @@
       width: 100%;
     }
 
-    /* Bento Grid for Projects */
+    /* Bento Grid for Projects (6 Cards -> 3x2 Symmetrical Grid) */
     .bento-projects {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -584,10 +584,6 @@
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .proj-card.featured {
-      grid-column: span 3;
     }
 
     .proj-card:hover {
@@ -730,7 +726,7 @@
     /* Credentials Row */
     .cert-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.15rem;
       margin-bottom: 1.5rem;
     }
@@ -748,7 +744,7 @@
     }
 
     .cert-box strong {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 600;
       display: block;
     }
@@ -812,8 +808,7 @@
         grid-template-columns: 1fr;
       }
 
-      .proj-card,
-      .proj-card.featured {
+      .proj-card {
         grid-column: span 3;
       }
     }
@@ -861,8 +856,7 @@
         width: 100%;
       }
 
-      .proj-card,
-      .proj-card.featured {
+      .proj-card {
         grid-column: span 6;
       }
 
@@ -999,9 +993,9 @@
             Available for PFE Internship
           </div>
           <h1>Mourad Tiferras</h1>
-          <div class="hero-subtitle">Computer Science Student (Future Software Engineer)</div>
+          <div class="hero-subtitle">Computer Science Student</div>
           <p>
-            Final-year Computer Science student in Casablanca building Unix systems utilities, automated security monitors, and full-stack web applications. Looking for a <strong>Projet de Fin d'Études (PFE)</strong> internship to contribute to production software engineering teams.
+            Final-year Computer Science student with hands-on experience across software development, systems administration, cybersecurity, and data analytics. Looking for a <strong>Projet de Fin d'Études (PFE)</strong> internship to apply my technical knowledge and contribute to concrete projects within a professional team.
           </p>
         </div>
 
@@ -1040,7 +1034,7 @@
           <ul class="meta-list">
             <li>
               <span class="meta-label">Location</span>
-              <span class="meta-val">Casablanca, Morocco</span>
+              <span class="meta-val">Mohammedia, Morocco (National Mobility)</span>
             </li>
             <li>
               <span class="meta-label">Education</span>
@@ -1048,7 +1042,7 @@
             </li>
             <li>
               <span class="meta-label">Languages</span>
-              <span class="meta-val">Arabic (Native), English, French</span>
+              <span class="meta-val">Arabic, English, French</span>
             </li>
             <li>
               <span class="meta-label">GitHub</span>
@@ -1073,7 +1067,7 @@
       </aside>
     </section>
 
-    <!-- Featured Projects Bento -->
+    <!-- Selected Projects Bento -->
     <section id="projects" class="animate-in d-1">
       <div class="sec-head">
         <h2>Selected Projects</h2>
@@ -1081,12 +1075,28 @@
       </div>
 
       <div class="bento-projects">
-        <article class="proj-card featured">
+        <article class="proj-card">
           <div>
-            <span class="proj-cat">Security Monitoring</span>
+            <span class="proj-cat">Business Intelligence // Nov 2026</span>
+            <h3>US E-Commerce Dashboard</h3>
+            <p>
+              Interactive Power BI dashboard tracking revenue, profit margins, and regional sales performance for a US e-commerce platform.
+            </p>
+          </div>
+          <div class="chips">
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query</span>
+            <span class="chip">Star Schema</span>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div>
+            <span class="proj-cat">Security Monitoring // Oct 2026</span>
             <h3>LeakRadar</h3>
             <p>
-              Background monitoring tool engineered in Python to continuously detect and flag exposed credentials and data leaks across external sources.
+              Background monitoring tool engineered in Python to continuously detect and flag exposed credentials and data leaks.
             </p>
           </div>
           <div class="chips">
@@ -1096,12 +1106,12 @@
           </div>
         </article>
 
-        <article class="proj-card featured">
+        <article class="proj-card">
           <div>
-            <span class="proj-cat">AI Tooling</span>
+            <span class="proj-cat">AI Tooling // Jun 2026</span>
             <h3>AI Agent</h3>
             <p>
-              Autonomous Python agent powered by the Google Gemini API for structured task execution and intelligent workflow automation.
+              Autonomous Python agent powered by the Google Gemini API for structured task execution and workflow automation.
             </p>
           </div>
           <div class="chips">
@@ -1113,10 +1123,10 @@
 
         <article class="proj-card">
           <div>
-            <span class="proj-cat">Unix Systems</span>
+            <span class="proj-cat">Unix Systems // Jan 2025</span>
             <h3>MiniTalk</h3>
             <p>
-              Client-server inter-process communication (IPC) system built in C using bitwise encoding and UNIX signals (SIGUSR1 / SIGUSR2).
+              Client-server inter-process communication (IPC) system built in C using bitwise encoding and UNIX signals.
             </p>
           </div>
           <div class="chips">
@@ -1131,7 +1141,7 @@
             <span class="proj-cat">Linux Hardening</span>
             <h3>Born2beroot</h3>
             <p>
-              Hardened Debian server architecture configured with strict firewall rules, SSH security, LVM partitioning, and password policies.
+              Hardened Debian server environment configured with strict firewall rules, SSH security, LVM partitioning, and password policies.
             </p>
           </div>
           <div class="chips">
@@ -1143,10 +1153,10 @@
 
         <article class="proj-card">
           <div>
-            <span class="proj-cat">Privacy Utility</span>
+            <span class="proj-cat">Privacy Utility // Apr 2024</span>
             <h3>File Shredder</h3>
             <p>
-              Command-line Bash utility engineered for irreversible file destruction through multi-pass binary data overwriting.
+              Bash script engineered for permanent and secure file deletion through multi-pass binary overwriting.
             </p>
           </div>
           <div class="chips">
@@ -1167,26 +1177,28 @@
 
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Programming</h3>
+          <h3>Data Analysis</h3>
           <div class="chips">
-            <span class="chip">C</span>
-            <span class="chip">C++</span>
-            <span class="chip">Golang</span>
-            <span class="chip">PHP</span>
-            <span class="chip">Java</span>
-            <span class="chip">SQL</span>
-            <span class="chip">Data Structures &amp; Algorithms</span>
+            <span class="chip">Data Cleaning</span>
+            <span class="chip">Power BI</span>
+            <span class="chip">Tableau</span>
+            <span class="chip">Pandas</span>
+            <span class="chip">Data Storytelling</span>
           </div>
         </div>
 
         <div class="skill-card">
-          <h3>Scripting &amp; Web</h3>
+          <h3>Programming &amp; Scripting</h3>
           <div class="chips">
+            <span class="chip">C / C++</span>
+            <span class="chip">Golang</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Java</span>
+            <span class="chip">SQL</span>
+            <span class="chip">DSA</span>
             <span class="chip">Python</span>
             <span class="chip">Bash</span>
             <span class="chip">JavaScript</span>
-            <span class="chip">HTML / CSS</span>
-            <span class="chip">REST APIs</span>
           </div>
         </div>
 
@@ -1194,10 +1206,11 @@
           <h3>Systems &amp; DevOps</h3>
           <div class="chips">
             <span class="chip">System Programming (Ring 3)</span>
-            <span class="chip">Linux SysAdmin</span>
+            <span class="chip">System Administration</span>
             <span class="chip">Git</span>
             <span class="chip">Nginx</span>
             <span class="chip">Apache</span>
+            <span class="chip">Datadog</span>
           </div>
         </div>
 
@@ -1205,10 +1218,11 @@
           <h3>Security &amp; Networking</h3>
           <div class="chips">
             <span class="chip">Secure Coding</span>
-            <span class="chip">OSINT</span>
+            <span class="chip">Web Pentesting</span>
             <span class="chip">Steganography</span>
+            <span class="chip">OSINT</span>
             <span class="chip">TCP/IP &amp; DNS</span>
-            <span class="chip">SSH &amp; Firewalls</span>
+            <span class="chip">SSH Daemon &amp; Firewalls</span>
           </div>
         </div>
       </div>
@@ -1230,13 +1244,13 @@
               <div class="traj-role">Web Developer (Internship)</div>
               <div class="traj-org">Ideas Creators Production</div>
               <div class="traj-desc">
-                Built and integrated full-stack web workflows and AI-assisted email tooling in a production environment.
+                Developed an automated web-based email assistant application integrating the Google Gemini API for response generation and management.
               </div>
             </div>
 
             <div class="traj-item">
               <div class="traj-date">2021</div>
-              <div class="traj-role">Organizing Member</div>
+              <div class="traj-role">Member of Organizers</div>
               <div class="traj-org">AUI Compete Organization</div>
               <div class="traj-desc">
                 Coordinated competitive programming contests and student logistics at Al Akhawayn University in Ifrane.
@@ -1276,7 +1290,7 @@
       </div>
     </section>
 
-    <!-- Certifications -->
+    <!-- Certifications & Soft Skills -->
     <section id="credentials" class="animate-in d-3">
       <div class="sec-head">
         <h2>Certifications &amp; Soft Skills</h2>
@@ -1286,7 +1300,15 @@
       <div class="cert-row">
         <div class="cert-box">
           <div>
-            <strong>ALX Cyber-Security</strong>
+            <strong>Boot.dev — AI Agent in Python</strong>
+            <small>AI &amp; Python Development</small>
+          </div>
+          <span class="cert-date">Jun 2026</span>
+        </div>
+
+        <div class="cert-box">
+          <div>
+            <strong>ALX — Cyber-Security Bootcamp</strong>
             <small>Cybersecurity Certification</small>
           </div>
           <span class="cert-date">Apr 2026</span>
@@ -1294,10 +1316,34 @@
 
         <div class="cert-box">
           <div>
-            <strong>Deloitte Australia Cyber Job Simulation</strong>
+            <strong>Deloitte Australia — Cyber Job Simulation</strong>
             <small>Security Operations Simulation</small>
           </div>
           <span class="cert-date">Jun 2025</span>
+        </div>
+
+        <div class="cert-box">
+          <div>
+            <strong>Google — Technical Support Fundamentals</strong>
+            <small>IT Infrastructure &amp; Support</small>
+          </div>
+          <span class="cert-date">May 2025</span>
+        </div>
+
+        <div class="cert-box">
+          <div>
+            <strong>Cybrary — Certified Secure Software Life-cycle Professional (CSSLP)</strong>
+            <small>Application Security</small>
+          </div>
+          <span class="cert-date">Jan 2021</span>
+        </div>
+
+        <div class="cert-box">
+          <div>
+            <strong>Cybrary — Advanced Penetration Testing</strong>
+            <small>Offensive Security</small>
+          </div>
+          <span class="cert-date">Nov 2020</span>
         </div>
       </div>
 
@@ -1305,7 +1351,6 @@
         <span class="chip">Self-Learning</span>
         <span class="chip">Peer-Learning</span>
         <span class="chip">Problem-Solving</span>
-        <span class="chip">Communication</span>
         <span class="chip">Teamwork</span>
       </div>
     </section>
